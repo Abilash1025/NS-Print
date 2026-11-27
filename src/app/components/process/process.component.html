@@ -8,25 +8,27 @@
       <p class="lead">Four clear steps — you always know where your job is.</p>
     </div>
 
-    <div class="proc__board elev-card" appReveal>
-      <div class="proc__rail" aria-hidden="true">
-        <span class="proc__rail-fill"></span>
+    <div #docket class="fx-docket elev-card" id="fx-docket" appReveal>
+      <div class="fx-docket__head">
+        <span class="fx-docket__title">Job docket <b>Nº 26-0527</b></span>
+        <span class="fx-docket__meta"><span id="fx-docket-count">0</span> / {{ steps.length }} signed off</span>
       </div>
-
-      <ol class="proc__steps" appReveal="stagger">
-        @for (step of steps; track step.id; let i = $index) {
-          <li class="proc__step">
-            <div class="proc__ink" [attr.data-ink]="i">
-              <span>{{ step.number }}</span>
-            </div>
-            <h3>{{ step.title }}</h3>
-            <p>{{ step.description }}</p>
-            @if (i < steps.length - 1) {
-              <span class="proc__arrow" aria-hidden="true">→</span>
-            }
-          </li>
-        }
-      </ol>
+      <div class="fx-docket__body">
+        <div class="fx-docket__rail" aria-hidden="true"><i id="fx-docket-rail"></i></div>
+        <ol class="fx-steps">
+          @for (step of steps; track step.id; let i = $index) {
+            <li class="fx-step" [attr.data-ink]="inks[i % inks.length]">
+              <span class="fx-check" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="2" y="2" width="24" height="24" rx="7"/><path d="M8.5 14.5l3.8 3.8 7.4-8"/></svg></span>
+              <span class="fx-step__n">Step {{ step.number }}</span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+              @if (signOffs[i]; as signOff) {
+                <span class="fx-step__sign"><em>Sign-off:</em> {{ signOff }}</span>
+              }
+            </li>
+          }
+        </ol>
+      </div>
     </div>
   </div>
 </section>

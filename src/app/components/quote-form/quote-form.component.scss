@@ -1,3 +1,7 @@
+/* Field, row, button and note look come from the global .fx-quote__* / .fx-field rules
+   in styles/final-sections.css; this file keeps layout per host context and the
+   validation / success states that only this component renders. */
+
 :host {
   display: flex;
   flex: 1 1 auto;
@@ -14,25 +18,14 @@
 }
 
 :host-context(.modal__quote) .quote,
-:host-context(.modal__quote) .quote__form,
 :host-context(.modal__quote) .quote__success {
   display: block;
   height: auto;
   flex: none;
 }
 
-:host-context(.modal__quote) .quote__grid {
-  margin-bottom: 0.85rem;
-}
-
-:host-context(.modal__quote) .quote__form > .btn-primary {
+:host-context(.modal__quote) .fx-quote__submit {
   width: 100%;
-  margin-top: 0.15rem;
-}
-
-:host-context(.modal__quote) .quote__note {
-  margin-top: 0.65rem;
-  padding-top: 0;
 }
 
 :host-context(.home-contact__form) {
@@ -43,26 +36,10 @@
   min-height: 0;
 }
 
-:host-context(.home-contact__form) .quote,
-:host-context(.home-contact__form) .quote__form {
+:host-context(.home-contact__form) .quote {
   flex: 1 1 auto;
   height: 100%;
   min-height: 0;
-}
-
-:host-context(.home-contact__form) .quote__grid {
-  flex: 0 0 auto;
-  margin-bottom: 0.65rem;
-}
-
-:host-context(.home-contact__form) .quote__form > .btn-primary {
-  width: 100%;
-  margin-top: auto;
-}
-
-:host-context(.home-contact__form) .quote__note {
-  margin-top: 0.55rem;
-  padding-top: 0;
 }
 
 .quote {
@@ -74,113 +51,19 @@
   min-height: 0;
 }
 
-.quote__form,
 .quote__success {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  height: 100%;
   min-height: 0;
 }
 
-.quote__grid {
-  display: grid;
-  gap: 0.55rem;
-  margin-bottom: 0.75rem;
-  flex: 1 1 auto;
-  align-content: start;
-  min-height: 0;
-}
-
-@media (min-width: 720px) {
-  .quote__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .span-2 {
-    grid-column: span 2;
-  }
-}
-
-label {
-  display: grid;
-  gap: 0.22rem;
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  min-width: 0;
-}
-
-label.is-invalid span:first-child {
-  color: #9b1c1c;
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  border: 1px solid rgba(23, 21, 22, 0.08);
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 0.7rem;
-  background: #fff;
-  color: var(--text-primary);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.85) inset,
-    0 4px 12px rgba(23, 21, 22, 0.045);
-  transition:
-    border-color var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
-}
-
-label.is-invalid input,
-label.is-invalid select,
-label.is-invalid textarea {
-  border-color: #c62828;
-  background: #fff8f8;
-  box-shadow:
-    0 0 0 3px rgba(198, 40, 40, 0.12),
-    0 4px 12px rgba(23, 21, 22, 0.045);
-}
-
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: none;
-  border-color: var(--text-primary);
-  transform: translateY(-1px);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 10px 24px rgba(23, 21, 22, 0.09);
-}
-
-label.is-invalid input:focus-visible,
-label.is-invalid select:focus-visible,
-label.is-invalid textarea:focus-visible {
-  border-color: #c62828;
-  box-shadow:
-    0 0 0 3px rgba(198, 40, 40, 0.16),
-    0 8px 18px rgba(198, 40, 40, 0.08);
-}
-
-textarea {
-  resize: vertical;
-  min-height: 3.5rem;
-  max-height: 7rem;
+.fx-field.is-invalid select,
+.fx-field.is-invalid textarea {
+  border-bottom-color: var(--brand-magenta);
 }
 
 .quote__alert {
-  margin-bottom: 0.75rem;
   padding: 0.75rem 0.85rem;
   border-radius: var(--radius-md);
   background: #fff1f1;
@@ -201,8 +84,6 @@ textarea {
   font-size: 0.74rem;
   line-height: 1.4;
   color: #9b1c1c;
-  text-transform: none;
-  letter-spacing: 0;
   font-weight: 600;
 }
 
@@ -226,41 +107,19 @@ textarea {
   margin-bottom: 1rem;
 }
 
-.quote__note {
-  margin-top: auto;
-  padding-top: 0.55rem;
-  font-size: 0.68rem;
-  color: var(--text-muted);
-}
-
-.quote__form > .btn-primary {
+.quote__success .btn-primary {
   align-self: start;
-  min-height: 2.5rem;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.12) inset,
-    0 8px 22px rgba(23, 21, 22, 0.22);
-}
-
-@media (min-width: 960px) {
-  .quote__form > .btn-primary {
-    width: 100%;
-  }
 }
 
 @media (max-width: 959px) {
-  .quote__form > .btn-primary {
-    width: 100%;
-    min-height: 44px;
-  }
-
-  input,
-  select,
-  textarea {
+  .fx-field input,
+  .fx-field select,
+  .fx-field textarea {
     min-height: 44px;
     font-size: 16px; /* prevent iOS zoom on focus */
   }
 
-  textarea {
+  .fx-field textarea {
     min-height: 5.5rem;
   }
 }

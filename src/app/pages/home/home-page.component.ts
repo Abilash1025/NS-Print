@@ -44,6 +44,7 @@ export class HomePageComponent implements OnInit, AfterViewInit {
   readonly mail = MAIL_URL;
   readonly tel = TEL_URL;
   readonly whatsapp = WHATSAPP_URL;
+  readonly address = COMPANY.addressLines.join(', ');
 
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);

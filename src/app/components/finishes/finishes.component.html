@@ -10,44 +10,121 @@
       </p>
     </div>
 
-    <div class="fin__stage elev-card" [attr.data-finish]="activeId()" appReveal="scale">
-      <div class="fin__sample">
-        <div class="fin__card" [attr.data-wipe]="wipeKey()">
-          <img
-            class="fin__paper"
-            [src]="active.image"
-            [alt]="'NS Print Mart ' + active.label + ' finish sample'"
-            loading="lazy"
-          />
-          <span class="fin__sheen" aria-hidden="true"></span>
-          <span class="fin__glow" aria-hidden="true"></span>
-          <span class="fin__wipe" aria-hidden="true"></span>
-          <span class="fin__stamp num-label">{{ active.label }}</span>
+    <div #fxFin class="fx-fin elev-card" id="fx-fin" [attr.data-fx-finish]="firstFinish.id" appReveal="scale">
+      <div class="fx-fin__visual">
+        <div class="fx-fin__stage" id="fx-fin-stage">
+          <canvas class="fx-fin__canvas" id="fx-fin-canvas" tabindex="0" role="img" aria-label="3D preview of the selected product and finish. Drag, or use the arrow keys, to turn it."></canvas>
+          <img class="fx-fin__fallback" id="fx-fin-fallback" [src]="firstFinish.image" alt="" width="1152" height="864" loading="lazy" hidden />
+          <div class="fx-seg" role="group" aria-label="Product">
+            <button type="button" class="fx-seg__btn is-on" data-fx-product="card" aria-pressed="true">Card</button>
+            <button type="button" class="fx-seg__btn" data-fx-product="box" aria-pressed="false">Box</button>
+          </div>
+          <span class="fx-fin__hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Drag to turn</span>
+          <dl class="fx-read" aria-label="Live material values">
+            <div><dt>Roughness</dt><dd data-fx-read="rough">0.86</dd><span class="fx-read__meter"><i data-fx-meter="rough"></i></span></div>
+            <div><dt>Clearcoat</dt><dd data-fx-read="coat">0.00</dd><span class="fx-read__meter"><i data-fx-meter="coat"></i></span></div>
+            <div><dt>Metal</dt><dd data-fx-read="metal">0.00</dd><span class="fx-read__meter"><i data-fx-meter="metal"></i></span></div>
+            <div><dt>Relief</dt><dd data-fx-read="relief">0.00</dd><span class="fx-read__meter"><i data-fx-meter="relief"></i></span></div>
+          </dl>
+          <span class="fx-fin__chip" id="fx-fin-readout">350gsm · {{ firstFinish.label }}</span>
         </div>
-        <div class="fin__specs" aria-hidden="true">
-          <span>SURFACE</span>
-          <span>{{ active.label }}</span>
+        <div class="fx-refs" role="group" aria-label="Reference photos from the shop floor — choose a finish">
+          @for (finish of finishList; track finish.id; let first = $first) {
+            <button
+              type="button"
+              class="fx-ref"
+              [class.is-on]="first"
+              [attr.data-fx-ref]="finish.id"
+              [attr.aria-pressed]="first"
+              [attr.aria-label]="'Show ' + finish.label.toLowerCase() + ' finish'"
+            >
+              <img [src]="finish.image" alt="" loading="lazy" width="1152" height="864" /><span>{{ finish.label }}</span>
+            </button>
+          }
         </div>
       </div>
 
-      <div class="fin__picker" role="tablist" aria-label="Finish options">
-        @for (finish of finishes; track finish.id; let i = $index) {
-          <button
-            type="button"
-            role="tab"
-            class="fin__opt"
-            [class.is-active]="activeId() === finish.id"
-            [attr.aria-selected]="activeId() === finish.id"
-            (click)="select(finish.id)"
-          >
-            <span class="fin__opt-num num-label">0{{ i + 1 }}</span>
-            <span class="fin__opt-body">
-              <span class="fin__opt-label">{{ finish.label }}</span>
-              <span class="fin__opt-desc">{{ finish.description }}</span>
-            </span>
-          </button>
-        }
+      <div class="fx-fin__panel">
+        <div class="fx-fin__copy">
+          <span class="num-label fx-fin__idx">Finish <span id="fx-fin-idx">01</span> / <span id="fx-fin-total">{{ finishTotal }}</span></span>
+          <p class="fx-fin__name" id="fx-fin-name">{{ firstFinish.label }}</p>
+          <p class="fx-fin__desc" id="fx-fin-desc" aria-live="polite">{{ firstFinish.description }}</p>
+          <p class="fx-fin__use" id="fx-fin-use"></p>
+        </div>
+
+        <div class="fx-ctl">
+          <div class="fx-ctl__row">
+            <span class="fx-ctl__label" id="fx-lbl-stock">Stock</span>
+            <div class="fx-ctl__chips" role="group" aria-labelledby="fx-lbl-stock">
+              <button type="button" class="fx-opt" data-fx-stock="300" aria-pressed="false">300gsm</button>
+              <button type="button" class="fx-opt is-on" data-fx-stock="350" aria-pressed="true">350gsm</button>
+              <button type="button" class="fx-opt" data-fx-stock="400" aria-pressed="false">400gsm</button>
+            </div>
+          </div>
+          <div class="fx-ctl__row">
+            <span class="fx-ctl__label" id="fx-lbl-finish">Finish</span>
+            <div class="fx-ctl__chips" role="group" aria-labelledby="fx-lbl-finish">
+              @for (finish of finishList; track finish.id; let first = $first) {
+                <button
+                  type="button"
+                  class="fx-opt"
+                  [class.is-on]="first"
+                  [attr.data-fx-finish-opt]="finish.id"
+                  [attr.aria-pressed]="first"
+                >{{ finish.label }}</button>
+              }
+            </div>
+          </div>
+          <div class="fx-ctl__row fx-ctl__row--foil" id="fx-ctl-foil" aria-disabled="true">
+            <span class="fx-ctl__label" id="fx-lbl-foil">Foil colour</span>
+            <div class="fx-ctl__chips" role="group" aria-labelledby="fx-lbl-foil">
+              <button type="button" class="fx-opt fx-opt--sw is-on" data-fx-foil="gold" aria-pressed="true" disabled><i style="--fx-sw: linear-gradient(135deg, #f6e3a1, #b88a2c)"></i>Gold</button>
+              <button type="button" class="fx-opt fx-opt--sw" data-fx-foil="silver" aria-pressed="false" disabled><i style="--fx-sw: linear-gradient(135deg, #ffffff, #8e9399)"></i>Silver</button>
+              <button type="button" class="fx-opt fx-opt--sw" data-fx-foil="rose" aria-pressed="false" disabled><i style="--fx-sw: linear-gradient(135deg, #f9d2c5, #b56f5c)"></i>Rose</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="fx-spec" id="fx-spec" aria-label="Finish specification">
+          <div class="fx-spec__head"><span>Finish spec</span><b>FS-26-0350</b></div>
+          <dl class="fx-spec__kv">
+            <div><dt>Product</dt><dd data-fx-out="product">Business card</dd></div>
+            <div><dt>Stock</dt><dd data-fx-out="stock">350gsm</dd></div>
+            <div><dt>Caliper</dt><dd data-fx-out="caliper">0.42 mm</dd></div>
+            <div><dt>Finish</dt><dd data-fx-out="finish">{{ firstFinish.label }}</dd></div>
+            <div><dt>Foil</dt><dd data-fx-out="foil">—</dd></div>
+            <div><dt>Code</dt><dd data-fx-out="code"></dd></div>
+          </dl>
+          <div class="fx-spec__meters">
+            <div class="fx-meter"><span>Sheen</span><span class="fx-cells" data-fx-meter-cells="sheen"></span><b data-fx-out="sheen"></b></div>
+            <div class="fx-meter"><span>Touch</span><span class="fx-cells" data-fx-meter-cells="touch"></span><b data-fx-out="touch"></b></div>
+          </div>
+          <div class="fx-spec__feel">
+            <figure class="fx-spec__photo">
+              <img id="fx-spec-photo" [src]="firstFinish.image" [alt]="firstFinish.label + ' finish reference photo'" loading="lazy" width="1152" height="864" />
+            </figure>
+            <div>
+              <span class="fx-spec__label">Feels like</span>
+              <q data-fx-out="feel"></q>
+            </div>
+          </div>
+          <div class="fx-spec__bar">
+            <div class="fx-barcode" id="fx-spec-barcode"></div>
+            <span class="fx-stamp fx-spec__stamp" id="fx-spec-stamp" aria-hidden="true">Press ready</span>
+          </div>
+        </aside>
       </div>
+    </div>
+  </div>
+
+  <div class="fx-marquee" aria-hidden="true">
+    <div class="fx-marquee__track">
+      @for (word of marqueeWords; track $index) {
+        <span>{{ word }}</span>
+      }
+      @for (word of marqueeWords; track $index) {
+        <span>{{ word }}</span>
+      }
     </div>
   </div>
 </section>

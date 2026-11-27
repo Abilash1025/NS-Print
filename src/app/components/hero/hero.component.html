@@ -54,106 +54,155 @@
       </div>
     </div>
 
-    <div class="hero__panel hero__panel--press" appReveal="right reveal-delay-2" aria-hidden="true">
-      <div class="sim">
-        <div class="sim__status">
-          <span class="sim__live"><i></i> Press running</span>
-          <span class="sim__meter">CMYK · continuous feed</span>
+    <div class="hero__panel hero__panel--press fx-press" appReveal="right reveal-delay-2">
+      <div #fxLine class="fx-line" role="group" aria-label="Animated production line: one business card order moving from sheet feed to dispatch">
+        <div class="fx-line__status">
+          <span class="fx-line__live"><i></i>Production line · Press 02</span>
+          <span class="fx-line__meter">Job 26-0526 · CMYK</span>
+        </div>
+        <div class="fx-line__chips" role="group" aria-label="Jump to production stage">
+          <button type="button" class="fx-chip" data-fx-stage="0" aria-pressed="false"><b>01</b><span>Feed</span></button>
+          <button type="button" class="fx-chip" data-fx-stage="1" aria-pressed="false"><b>02</b><span>Impose</span></button>
+          <button type="button" class="fx-chip" data-fx-stage="2" aria-pressed="false"><b>03</b><span>Print</span></button>
+          <button type="button" class="fx-chip" data-fx-stage="3" aria-pressed="false"><b>04</b><span>Die-cut</span></button>
+          <button type="button" class="fx-chip" data-fx-stage="4" aria-pressed="false"><b>05</b><span>Stack</span></button>
+          <button type="button" class="fx-chip" data-fx-stage="5" aria-pressed="false"><b>06</b><span>Box</span></button>
+        </div>
+        <div class="fx-line__stage">
+          <div class="fx-line__hud" aria-hidden="true"><b id="fx-hud-stage">01 — Feed</b><span id="fx-hud-sub">Sheet 01 of 63 off the stack</span></div>
+          <svg id="fx-pipe" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Business card sheet being fed, imposed, printed in CMYK, die-cut, stacked and boxed">
+            <defs>
+              <pattern id="fx-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#ffffff" fill-opacity=".09"/></pattern>
+              <filter id="fx-soft" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+              <filter id="fx-sheetShadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".55"/></filter>
+              <filter id="fx-rough" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+                <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.55" result="holes"/>
+                <feComposite in="SourceGraphic" in2="holes" operator="in" result="inked"/>
+                <feTurbulence type="turbulence" baseFrequency=".05" numOctaves="1" seed="3" result="w"/>
+                <feDisplacementMap in="inked" in2="w" scale="2.2"/>
+              </filter>
+              <filter id="fx-laserGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <linearGradient id="fx-rollerShade" x1="0" x2="1">
+                <stop offset="0" stop-color="#000" stop-opacity=".35"/>
+                <stop offset=".35" stop-color="#fff" stop-opacity=".28"/>
+                <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".4"/>
+              </linearGradient>
+              <linearGradient id="fx-boxInner" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#6f6a64"/><stop offset=".3" stop-color="#9a958e"/><stop offset="1" stop-color="#b3aea6"/>
+              </linearGradient>
+              <linearGradient id="fx-flapA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f7f6f3"/><stop offset="1" stop-color="#dcd8d1"/>
+              </linearGradient>
+              <linearGradient id="fx-flapB" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#f7f6f3"/><stop offset="1" stop-color="#d3cfc7"/>
+              </linearGradient>
+              <g id="fx-cardClips"></g>
+              <g id="fx-cutMasks"></g>
+            </defs>
+
+            <g id="fx-rig">
+              <rect x="-400" y="-300" width="1600" height="1040" fill="url(#fx-dots)"/>
+              <g stroke="#ffffff" stroke-opacity=".14" stroke-width="1" fill="none">
+                <path d="M70 60H730M70 380H730" stroke-dasharray="4 6"/>
+              </g>
+              <g id="fx-sheet">
+                <rect x="180" y="100" width="440" height="240" rx="2" fill="#ffffff" filter="url(#fx-sheetShadow)"/>
+                <g id="fx-slug" opacity="0">
+                  <text class="fx-svg-mono fx-svg-mono--xs" x="196" y="118" fill="#8f8a87">{{ slugName }} · JOB 26-0526 · BUSINESS CARDS 90×55 · 8-UP · 350GSM ART</text>
+                  <text class="fx-svg-mono fx-svg-mono--xs" x="604" y="118" fill="#8f8a87" text-anchor="end">SHEET 01/63</text>
+                </g>
+                <g id="fx-regs" fill="none" stroke="#171516" stroke-width=".8"></g>
+                <g id="fx-crops" stroke="#171516" stroke-width=".7"></g>
+                <g id="fx-colorbar"></g>
+              </g>
+
+              <g id="fx-boxAll">
+                <g id="fx-boxBase" opacity="0">
+                  <rect x="290" y="164" width="220" height="140" rx="5" fill="#ece9e3"/>
+                  <rect x="300" y="174" width="200" height="120" rx="3" fill="url(#fx-boxInner)"/>
+                  <path d="M300 174h200" stroke="#000" stroke-opacity=".3" stroke-width="4"/>
+                </g>
+                <g id="fx-cards"></g>
+                <g id="fx-flaps">
+                  <g id="fx-flapTop" opacity="0">
+                    <rect x="290" y="164" width="220" height="70" fill="url(#fx-flapA)"/>
+                    <path d="M290 233.5h220" stroke="#000" stroke-opacity=".18"/>
+                  </g>
+                  <g id="fx-flapBot" opacity="0">
+                    <rect x="290" y="234" width="220" height="70" fill="url(#fx-flapB)"/>
+                  </g>
+                </g>
+                <g id="fx-tape" opacity="0">
+                  <rect x="382" y="156" width="36" height="156" fill="#fff200"/>
+                  <text class="fx-svg-tape" x="400" y="234" text-anchor="middle" transform="rotate(-90 400 234)" fill="#171516" textLength="140" lengthAdjust="spacingAndGlyphs">{{ slugName }} · {{ slugName }}</text>
+                </g>
+                <g id="fx-stamp" opacity="0">
+                  <g filter="url(#fx-rough)" transform="rotate(-9 400 234)">
+                    <rect x="268" y="190" width="264" height="88" rx="9" fill="none" stroke="#ec008c" stroke-width="5"/>
+                    <rect x="277" y="199" width="246" height="70" rx="6" fill="none" stroke="#ec008c" stroke-width="1.6"/>
+                    <text class="fx-svg-stamp-s" x="400" y="219" text-anchor="middle" fill="#ec008c">{{ slugName }}</text>
+                    <text class="fx-svg-stamp" x="400" y="251" text-anchor="middle" fill="#ec008c">DISPATCHED</text>
+                    <text class="fx-svg-stamp-s" x="400" y="264" text-anchor="middle" fill="#ec008c" opacity=".9">QTY 500 · JOB 26-0526</text>
+                  </g>
+                </g>
+              </g>
+
+              <g id="fx-roller" opacity="0">
+                <rect id="fx-rollerInk" x="-15" y="86" width="30" height="268" rx="6" fill="#00aeef"/>
+                <rect x="-15" y="86" width="30" height="268" rx="6" fill="url(#fx-rollerShade)"/>
+                <rect x="-19" y="78" width="38" height="10" rx="3" fill="#4a4446"/>
+                <rect x="-19" y="352" width="38" height="10" rx="3" fill="#4a4446"/>
+                <rect x="-1" y="66" width="2" height="12" fill="#4a4446"/>
+                <rect x="-1" y="362" width="2" height="12" fill="#4a4446"/>
+              </g>
+
+              <g id="fx-feeder">
+                <rect x="-6" y="80" width="76" height="280" rx="10" fill="#2a262b" stroke="#ffffff" stroke-opacity=".1"/>
+                <rect x="58" y="96" width="5" height="248" fill="#ffffff" opacity=".12"/>
+                <g stroke="#fff" stroke-opacity=".14"><path d="M6 120h52M6 128h52M6 136h52M6 144h52"/></g>
+                <circle cx="44" cy="300" r="10" fill="#141215" stroke="#ffffff" stroke-opacity=".18"/>
+                <circle cx="44" cy="300" r="3" fill="#fff200"/>
+                <circle cx="20" cy="300" r="4" fill="#3dff8b" class="fx-feed-led"/>
+              </g>
+              <g id="fx-outbay">
+                <rect x="730" y="80" width="76" height="280" rx="10" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".14"/>
+                <path d="M742 100v240" stroke="#ffffff" stroke-opacity=".16" stroke-dasharray="3 5"/>
+              </g>
+            </g>
+          </svg>
+          <div class="fx-line__deck" aria-hidden="true">
+            <span class="fx-line__deck-label">Ink<br>keys</span>
+            <div class="fx-ink" data-ink="c"><b>C</b><span class="fx-ink__track"><i></i></span><em>100%</em></div>
+            <div class="fx-ink" data-ink="m"><b>M</b><span class="fx-ink__track"><i></i></span><em>100%</em></div>
+            <div class="fx-ink" data-ink="y"><b>Y</b><span class="fx-ink__track"><i></i></span><em>100%</em></div>
+            <div class="fx-ink" data-ink="k"><b>K</b><span class="fx-ink__track"><i></i></span><em>100%</em></div>
+          </div>
         </div>
 
-        <div class="sim__machine">
-          <img
-            class="sim__line"
-            src="assets/images/print/press-line-base.webp"
-            width="960"
-            height="540"
-            alt=""
-            loading="eager"
-            decoding="async"
-          />
-
-          <div class="sim__hood" aria-hidden="true">
-            <div class="sim__hood-bar">
-              <span class="sim__led is-on"></span>
-              <span class="sim__led is-on"></span>
-              <span class="sim__led"></span>
-              <em>FEED</em>
-              <b>12k/hr</b>
-              <em>DELIVERY</em>
-              <span class="sim__led is-on"></span>
-              <span class="sim__led is-warn"></span>
-            </div>
-            <div class="sim__grippers">
-              <i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-            <div class="sim__fountains">
-              <span data-ink="c"></span>
-              <span data-ink="m"></span>
-              <span data-ink="y"></span>
-              <span data-ink="k"></span>
-            </div>
+        <div class="fx-ticket">
+          <div class="fx-ticket__head"><span>Job ticket <b>Nº 26-0526</b></span><span class="fx-ticket__meta">Cedar Leaf Café · Business cards 90×55 · 350gsm art · Matte lam · 8-up</span></div>
+          <div class="fx-ticket__live">
+            <div class="fx-ticket__status"><span class="fx-led" id="fx-t-led"></span><span id="fx-t-status">Queued</span></div>
+            <div class="fx-ticket__stage"><span id="fx-t-stage-n">01</span><span id="fx-t-stage-name">Feed</span></div>
+            <div class="fx-ticket__bar" aria-hidden="true"><i id="fx-t-bar"></i><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="fx-ticket__qty"><span>Qty</span><b><span id="fx-t-qty">000</span><small>/500</small></b><span class="fx-ticket__plates" aria-hidden="true"><i data-plate="c">C</i><i data-plate="m">M</i><i data-plate="y">Y</i><i data-plate="k">K</i></span></div>
           </div>
-
-          <div class="sim__rollers">
-            <img
-              src="assets/images/print/press-rollers-realistic.webp"
-              width="960"
-              height="540"
-              alt=""
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-
-          <div class="sim__nip"></div>
-          <div class="sim__scan"></div>
-
-          <div class="sim__feed">
-            <div class="sim__stack">
-              <i></i><i></i><i></i>
-              <img src="assets/images/print/press-feed-stack.webp" alt="" />
-            </div>
-            <span>FEED</span>
-          </div>
-
-          <div class="sim__delivery">
-            <div class="sim__stack sim__stack--out">
-              <i></i><i></i><i></i>
-              <img src="assets/images/print/press-delivery-stack.webp" alt="" />
-            </div>
-            <span>OUT</span>
-          </div>
-
-          <div class="sim__path">
-            @for (sheet of sheets; track sheet) {
-              <div class="sim__sheet" [style.--d]="sheet + 's'">
-                <img class="sim__face sim__face--blank" src="assets/images/print/press-sheet-blank-v2.webp" alt="" />
-                <img class="sim__face sim__face--cyan" src="assets/images/print/press-sheet-cyan-v2.webp" alt="" />
-                <img class="sim__face sim__face--final" src="assets/images/print/press-sheet-final-v2.webp" alt="" />
-              </div>
-            }
-          </div>
-
-          <div class="sim__deck" aria-hidden="true">
-            <div class="sim__belt">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-            <div class="sim__cylinder">
-              <span></span>
-            </div>
-            <div class="sim__units">
-              <span data-ink="c">C</span>
-              <span data-ink="m">M</span>
-              <span data-ink="y">Y</span>
-              <span data-ink="k">K</span>
-            </div>
-            <div class="sim__guides">
-              <em></em><em></em><em></em>
-            </div>
+          <ol class="fx-ticket__log" id="fx-t-log" aria-hidden="true">
+            <li><span>01 Feed</span><time>--:--:--</time></li>
+            <li><span>02 Impose</span><time>--:--:--</time></li>
+            <li><span>03 Print</span><time>--:--:--</time></li>
+            <li><span>04 Die-cut</span><time>--:--:--</time></li>
+            <li><span>05 Stack</span><time>--:--:--</time></li>
+            <li><span>06 Box</span><time>--:--:--</time></li>
+          </ol>
+          <div class="fx-ticket__code">
+            <div class="fx-barcode" data-code="NS0526-0500-CB"></div>
+            <span class="fx-ticket__code-txt">NS0526·0500·CB</span>
+            <span class="fx-stamp fx-ticket__approved" id="fx-t-approved" aria-hidden="true">Approved</span>
           </div>
         </div>
-
-        <p class="sim__caption">Sheet in → colour down → stack out · looping press cycle</p>
       </div>
     </div>
   </div>
